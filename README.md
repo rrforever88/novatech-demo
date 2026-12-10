@@ -115,14 +115,17 @@ From this point on, these environment variables will be available in every new t
 ### 4. Verify Setup
 
 ```bash
-# Open the website
+# Start the local dev server
 npm run dev
+```
 
-Open: **http://localhost:3000/pages/index.html**
+Then open **http://localhost:3000/pages/index.html** in your browser.
 
+```bash
 # In another terminal, launch Claude Code
 claude
 ```
+
 ---
 
 ## ⚠️ Important: View Hidden Files
@@ -159,18 +162,22 @@ NovaTech Solutions is a fictional tech consultancy website. It serves as a hands
 ```
 novatech-demo/
 ├── src/
-│   ├── pages/          # HTML pages (5 pages)
-│   ├── css/            # Stylesheets with design system
-│   └── js/             # JavaScript modules
+│   ├── pages/          # HTML pages (index, services, portfolio, team, contact)
+│   ├── css/
+│   │   ├── pages/      # Per-page stylesheets
+│   │   ├── variables.css
+│   │   ├── base.css
+│   │   └── components.css
+│   └── js/             # JavaScript modules (navigation, validation, contact-form, portfolio-filters)
 ├── tests/
-│   ├── e2e/            # Playwright tests
+│   ├── e2e/            # Playwright end-to-end tests
 │   └── unit/           # Node.js unit tests
-├── docs/               # Design specs, API docs
+├── docs/               # Design specs and API documentation
 ├── scripts/            # Automation scripts
 ├── .claude/
 │   ├── agents/         # Subagent definitions
 │   ├── skills/         # Custom skills
-│   ├── commands/       # Slash commands
+│   ├── rules/          # Project-scoped rules
 │   ├── enterprise-templates/
 │   └── settings.json   # Hooks configuration
 ├── .mcp.json           # MCP server configuration
@@ -182,12 +189,15 @@ novatech-demo/
 Run these from the project root (`novatech-demo/`):
 
 ```bash
-npm run dev         # Start local server
-npm run lint        # Run ESLint
-npm run format      # Run Prettier
-npm run test        # Run all tests
-npm run test:e2e    # Run Playwright E2E tests
-npm run test:unit   # Run unit tests
+npm run dev             # Start local dev server on port 3000
+npm run lint            # Run ESLint on src/js/
+npm run lint:fix        # Run ESLint and auto-fix issues
+npm run format          # Format all src HTML, CSS, and JS with Prettier
+npm run format:check    # Check formatting without writing changes
+npm run test            # Run all tests (unit + E2E)
+npm run test:unit       # Run unit tests
+npm run test:e2e        # Run Playwright E2E tests (headless)
+npm run test:e2e:ui     # Run Playwright E2E tests with interactive UI
 ```
 
 ## Prerequisites
@@ -214,4 +224,4 @@ Two PRs are available for the MCP/GitHub integration demo:
 
 ## License
 
-Educational project for Pluralsight. All rights reserved.
+MIT
